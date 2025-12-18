@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Lecture synchronisée</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        #startImage {
+            cursor: pointer;
+            height: 100vh; /* prend toute la hauteur de l'écran */
+            width: auto;   /* largeur automatique pour garder les proportions */
+            transition: transform 0.3s ease;
+        }
+
+        #startImage:hover {
+            transform: scale(1.02);
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Image cliquable -->
+    <img 
+        id="startImage" 
+        src="enveloppe.png" 
+        alt="Lancer la vidéo"
+    >
+
+    <!-- Vidéo -->
+    <video id="video" preload="auto">
+        <source src="prop2.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la vidéo.
+    </video>
+
+    <!-- Musique -->
+    <audio id="audio" preload="auto">
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const startImage = document.getElementById('startImage');
+        const video = document.getElementById('video');
+        const audio = document.getElementById('audio');
+
+        startImage.addEventListener('click', async () => {
+            // Cacher l'image et afficher la vidéo
+            startImage.style.display = 'none';
+            video.style.display = 'block';
+
+            try {
+                // Remise à zéro pour la synchro
+                video.currentTime = 0;
+                audio.currentTime = 0;
+
+                // Lancement synchronisé
+                await Promise.all([
+                    video.play(),
+                    audio.play()
+                ]);
+            } catch (err) {
+                console.error("Erreur de lecture :", err);
+            }
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
